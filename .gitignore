@@ -1,0 +1,14 @@
+# Maven build output (JaCoCo/PIT reports land here; copy the ones you need into evidence/)
+target/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
