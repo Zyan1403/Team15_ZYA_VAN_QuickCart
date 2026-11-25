@@ -19,6 +19,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -164,6 +165,62 @@ class OrderServiceInventoryTest {
             InMemoryInventory inv = new InMemoryInventory(Map.of("A", 5));
             place(inv, gateway(false), List.of(new CartItem(A, 2)));
             assertEquals(5, inv.available("A"));
+        }
+    }
+
+    /**
+     * Strategy row 13: the gateway throws (e.g. timeout) instead of returning true/false.
+     * The spec does not define this case, so the expectations come from Ordering 4:
+     * inventory is reserved only after authorization *succeeds*, and a throw is not a success.
+     */
+    @Nested
+    @DisplayName("Payment gateway throws (Ordering 4, strategy row 13)")
+    class GatewayThrows {
+
+        private PaymentGateway throwingGateway() {
+            PaymentGateway g = mock(PaymentGateway.class);
+            when(g.authorize(anyString(), any(BigDecimal.class))).thenThrow(new IllegalStateException("gateway timeout"));
+            return g;
+        }
+
+        /** Places the order; returns the result, or null if the gateway's exception propagated. */
+        private OrderResult placeCatching(InventoryService inv, List<CartItem> items) {
+            try {
+                return place(inv, throwingGateway(), items);
+            } catch (IllegalStateException e) {
+                return null;
+            }
+        }
+
+        @Test
+        @DisplayName("order is not reported as ACCEPTED")
+        void notAccepted() {
+            OrderResult r = placeCatching(new InMemoryInventory(Map.of("A", 5)), List.of(new CartItem(A, 2)));
+            // Spec does not say whether the error propagates or becomes a status; either is fine,
+            // but an unauthorized order must never be ACCEPTED.
+            if (r != null) {
+                assertNotEquals(OrderResult.Status.ACCEPTED, r.status());
+            }
+        }
+
+        @Test
+        @Tag("defect")
+        @DisplayName("stock is unchanged after the gateway throws")
+        void stockUnchanged() {
+            InMemoryInventory inv = new InMemoryInventory(Map.of("A", 5));
+            placeCatching(inv, List.of(new CartItem(A, 2)));
+            assertEquals(5, inv.available("A"));
+        }
+
+        @Test
+        @Tag("defect")
+        @DisplayName("no item in a multi-item cart is partially reserved after the gateway throws")
+        void noPartialReservation() {
+            InMemoryInventory inv = new InMemoryInventory(Map.of("A", 5, "B", 4));
+            placeCatching(inv, List.of(new CartItem(A, 2), new CartItem(B, 1)));
+            assertAll(
+                    () -> assertEquals(5, inv.available("A")),
+                    () -> assertEquals(4, inv.available("B")));
         }
     }
 }
