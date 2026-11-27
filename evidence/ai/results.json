@@ -1,0 +1,226 @@
+{
+  "AI prompt 1": {
+    "original": {
+      "total": 17,
+      "failed": {},
+      "coverage": {
+        "LINE": "31/36",
+        "BRANCH": "20/26"
+      }
+    },
+    "corrected": {
+      "total": 17,
+      "failed": {
+        "PricingServiceAiCodeOnlyTest: shippingShouldBeChargedAtThreshold": "expected: <8.99> but was: <0.00>",
+        "PricingServiceAiCodeOnlyTest: shippingShouldBeChargedWhenCouponReducesMerchandiseToThreshold": "expected: <8.99> but was: <0.00>",
+        "PricingServiceAiCodeOnlyTest: couponShouldNotApplyOnStartDate": "expected: <100.00> but was: <90.00>",
+        "PricingServiceAiCodeOnlyTest: couponShouldNotApplyOnEndDate": "expected: <100.00> but was: <90.00>"
+      },
+      "coverage": {
+        "LINE": "31/36",
+        "BRANCH": "20/26"
+      }
+    },
+    "detects": {
+      "P2 bulk at 10": [],
+      "P5 coupon dates inclusive": [],
+      "P7 free shipping at $100": [],
+      "P8 tax includes shipping": []
+    },
+    "mutation_original": {
+      "total": 17,
+      "killed": 15,
+      "survivors": [
+        "line 24: changed conditional boundary [SURVIVED]",
+        "line 37: changed conditional boundary [SURVIVED]"
+      ]
+    },
+    "mutation_corrected": {
+      "total": 17,
+      "killed": 14,
+      "survivors": [
+        "line 24: changed conditional boundary [SURVIVED]",
+        "line 37: changed conditional boundary [SURVIVED]",
+        "line 40: changed conditional boundary [SURVIVED]"
+      ]
+    }
+  },
+  "AI prompt 2": {
+    "original": {
+      "total": 27,
+      "failed": {
+        "PricingServiceAiSpecTest: calculatesBasicSubtotal": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expected: <0> but was: <1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected: <0> b",
+        "PricingServiceAiSpecTest: calculatesBritishColumbiaTax": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect shipping amount ==> expected: <0> but was: <-1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected:",
+        "PricingServiceAiSpecTest: appliesBulkDiscountAtQuantityTen": "Multiple Failures (3 failures)\n org.opentest4j.AssertionFailedError: Incorrect merchandise amount ==> expected: <0> but was: <-1>\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expecte",
+        "PricingServiceAiSpecTest: freeShippingAtExactlyOneHundred": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect shipping amount ==> expected: <0> but was: <-1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected:",
+        "PricingServiceAiSpecTest: couponValidOnEndDate": "Multiple Failures (3 failures)\n org.opentest4j.AssertionFailedError: Incorrect merchandise amount ==> expected: <0> but was: <-1>\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expecte",
+        "PricingServiceAiSpecTest: couponNotValidBeforeStartDate": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expected: <0> but was: <1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected: <0> b",
+        "PricingServiceAiSpecTest: standardCustomerDoesNotReceiveGoldDiscount": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expected: <0> but was: <1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected: <0> b",
+        "PricingServiceAiSpecTest: doesNotApplyBulkDiscountBelowTen": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expected: <0> but was: <1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected: <0> b",
+        "PricingServiceAiSpecTest: appliesCouponAtMinimumThreshold": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expected: <0> but was: <1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected: <0> b",
+        "PricingServiceAiSpecTest: taxIncludesShipping": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expected: <0> but was: <1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected: <0> b",
+        "PricingServiceAiSpecTest: shippingChargedBelowOneHundred": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expected: <0> but was: <-1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected: <0> ",
+        "PricingServiceAiSpecTest: couponValidOnStartDate": "Multiple Failures (3 failures)\n org.opentest4j.AssertionFailedError: Incorrect merchandise amount ==> expected: <0> but was: <-1>\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expecte",
+        "PricingServiceAiSpecTest: appliesGoldDiscountAfterBulkDiscount": "Multiple Failures (3 failures)\n org.opentest4j.AssertionFailedError: Incorrect merchandise amount ==> expected: <0> but was: <-1>\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expecte",
+        "PricingServiceAiSpecTest: calculatesOntarioTax": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect shipping amount ==> expected: <0> but was: <-1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected:",
+        "PricingServiceAiSpecTest: calculatesAlbertaTax": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect shipping amount ==> expected: <0> but was: <-1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected:",
+        "PricingServiceAiSpecTest: couponNotValidAfterEndDate": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expected: <0> but was: <1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected: <0> b",
+        "PricingServiceAiSpecTest: appliesCouponAfterOtherDiscounts": "Multiple Failures (3 failures)\n org.opentest4j.AssertionFailedError: Incorrect merchandise amount ==> expected: <0> but was: <-1>\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expecte",
+        "PricingServiceAiSpecTest: couponCannotMakeMerchandiseNegative": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expected: <0> but was: <1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected: <0> b",
+        "PricingServiceAiSpecTest: doesNotApplyCouponBelowMinimum": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expected: <0> but was: <1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected: <0> b",
+        "PricingServiceAiSpecTest: couponThresholdCheckedAfterGoldDiscount": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expected: <0> but was: <1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected: <0> b",
+        "PricingServiceAiSpecTest: roundsTaxHalfUp": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expected: <0> but was: <1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected: <0> b"
+      },
+      "coverage": {
+        "LINE": "36/36",
+        "BRANCH": "26/26"
+      }
+    },
+    "corrected": {
+      "total": 27,
+      "failed": {
+        "PricingServiceAiSpecTest: shippingChargedBelowOneHundred": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expected: <0> but was: <-1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected: <0> ",
+        "PricingServiceAiSpecTest: appliesGoldDiscountAfterBulkDiscount": "Multiple Failures (2 failures)\n org.opentest4j.AssertionFailedError: Incorrect tax amount ==> expected: <0> but was: <1>\n org.opentest4j.AssertionFailedError: Incorrect final total ==> expected: <0> b"
+      },
+      "coverage": {
+        "LINE": "36/36",
+        "BRANCH": "26/26"
+      }
+    },
+    "detects": {
+      "P2 bulk at 10": [
+        "PricingServiceAiSpecTest: appliesBulkDiscountAtQuantityTen",
+        "PricingServiceAiSpecTest: appliesCouponAfterOtherDiscounts"
+      ],
+      "P5 coupon dates inclusive": [
+        "PricingServiceAiSpecTest: couponValidOnEndDate",
+        "PricingServiceAiSpecTest: couponValidOnStartDate"
+      ],
+      "P7 free shipping at $100": [
+        "PricingServiceAiSpecTest: calculatesAlbertaTax",
+        "PricingServiceAiSpecTest: calculatesBritishColumbiaTax",
+        "PricingServiceAiSpecTest: calculatesOntarioTax",
+        "PricingServiceAiSpecTest: freeShippingAtExactlyOneHundred"
+      ],
+      "P8 tax includes shipping": [
+        "PricingServiceAiSpecTest: appliesBulkDiscountAtQuantityTen",
+        "PricingServiceAiSpecTest: appliesCouponAfterOtherDiscounts",
+        "PricingServiceAiSpecTest: appliesCouponAtMinimumThreshold",
+        "PricingServiceAiSpecTest: calculatesBasicSubtotal",
+        "PricingServiceAiSpecTest: couponCannotMakeMerchandiseNegative",
+        "PricingServiceAiSpecTest: couponNotValidAfterEndDate",
+        "PricingServiceAiSpecTest: couponNotValidBeforeStartDate",
+        "PricingServiceAiSpecTest: couponThresholdCheckedAfterGoldDiscount",
+        "PricingServiceAiSpecTest: couponValidOnEndDate",
+        "PricingServiceAiSpecTest: couponValidOnStartDate",
+        "PricingServiceAiSpecTest: doesNotApplyBulkDiscountBelowTen",
+        "PricingServiceAiSpecTest: doesNotApplyCouponBelowMinimum",
+        "PricingServiceAiSpecTest: roundsTaxHalfUp",
+        "PricingServiceAiSpecTest: standardCustomerDoesNotReceiveGoldDiscount",
+        "PricingServiceAiSpecTest: taxIncludesShipping"
+      ]
+    },
+    "mutation_original": {
+      "total": 17,
+      "killed": 7,
+      "survivors": [
+        "line 24: changed conditional boundary [SURVIVED]",
+        "line 34: negated conditional [NO_COVERAGE]",
+        "line 35: changed conditional boundary [NO_COVERAGE]",
+        "line 35: negated conditional [NO_COVERAGE]",
+        "line 37: changed conditional boundary [NO_COVERAGE]",
+        "line 37: negated conditional [NO_COVERAGE]",
+        "line 40: changed conditional boundary [SURVIVED]",
+        "line 52: negated conditional [NO_COVERAGE]",
+        "line 52: negated conditional [NO_COVERAGE]",
+        "line 52: replaced boolean return with true for edu/testing/quickcart/service/PricingService::isActive [NO_COVERAGE]"
+      ]
+    },
+    "mutation_corrected": {
+      "total": 17,
+      "killed": 16,
+      "survivors": [
+        "line 37: changed conditional boundary [SURVIVED]"
+      ]
+    }
+  },
+  "Team pricing tests": {
+    "original": {
+      "total": 74,
+      "failed": {
+        "PricingServiceTest$TaxAndTotal: totalWithShipping(String, String)[1]": "expected 66.66 but was 65.49 ==> expected: <0> but was: <1>",
+        "PricingServiceTest$TaxAndTotal: totalWithShipping(String, String)[2]": "expected 66.07 but was 64.99 ==> expected: <0> but was: <1>",
+        "PricingServiceTest$TaxAndTotal: totalWithShipping(String, String)[3]": "expected 61.94 but was 61.49 ==> expected: <0> but was: <1>",
+        "PricingServiceTest$TaxAndTotal: taxIncludesShipping(String, String)[1]": "expected 7.67 but was 6.50 ==> expected: <0> but was: <1>",
+        "PricingServiceTest$TaxAndTotal: taxIncludesShipping(String, String)[2]": "expected 7.08 but was 6.00 ==> expected: <0> but was: <1>",
+        "PricingServiceTest$TaxAndTotal: taxIncludesShipping(String, String)[3]": "expected 2.95 but was 2.50 ==> expected: <0> but was: <1>",
+        "PricingServiceTest$TaxAndTotal: halfUpWithShipping": "expected 0.51 but was 0.06 ==> expected: <0> but was: <1>",
+        "PricingServiceTest$TaxAndTotal: taxOnShippingOnly": "expected 1.17 but was 0.00 ==> expected: <0> but was: <1>",
+        "PricingServiceTest$GoldDiscount: goldAfterBulkAtTen": "expected 85.50 but was 90.00 ==> expected: <0> but was: <-1>",
+        "PricingServiceTest$Coupons: singleDayCoupon": "expected 55.00 but was 60.00 ==> expected: <0> but was: <-1>",
+        "PricingServiceTest$Coupons: validOnStartAndEndDates(LocalDate)[1]": "expected 55.00 but was 60.00 ==> expected: <0> but was: <-1>",
+        "PricingServiceTest$Coupons: validOnStartAndEndDates(LocalDate)[2]": "expected 55.00 but was 60.00 ==> expected: <0> but was: <-1>",
+        "PricingServiceTest$Coupons: bulkBelowMinimum": "expected 49.40 but was 47.00 ==> expected: <0> but was: <1>",
+        "PricingServiceTest$Shipping: bulkDropsBelowThreshold": "expected 8.99 but was 0.00 ==> expected: <0> but was: <1>",
+        "PricingServiceTest$Shipping: freeAtExactlyHundred": "expected 0.00 but was 8.99 ==> expected: <0> but was: <-1>",
+        "PricingServiceTest$LineSubtotalAndBulk: bulkAtExactlyTen": "expected 95.00 but was 100.00 ==> expected: <0> but was: <-1>",
+        "PricingServiceTest$LineSubtotalAndBulk: bulkIsPerLine": "expected 105.00 but was 110.00 ==> expected: <0> but was: <-1>"
+      },
+      "coverage": {
+        "LINE": "36/36",
+        "BRANCH": "26/26"
+      }
+    },
+    "corrected": {
+      "total": 74,
+      "failed": {},
+      "coverage": {
+        "LINE": "36/36",
+        "BRANCH": "26/26"
+      }
+    },
+    "detects": {
+      "P2 bulk at 10": [
+        "PricingServiceTest$Coupons: bulkBelowMinimum",
+        "PricingServiceTest$GoldDiscount: goldAfterBulkAtTen",
+        "PricingServiceTest$LineSubtotalAndBulk: bulkAtExactlyTen",
+        "PricingServiceTest$LineSubtotalAndBulk: bulkIsPerLine",
+        "PricingServiceTest$Shipping: bulkDropsBelowThreshold"
+      ],
+      "P5 coupon dates inclusive": [
+        "PricingServiceTest$Coupons: singleDayCoupon",
+        "PricingServiceTest$Coupons: validOnStartAndEndDates(LocalDate)[1]",
+        "PricingServiceTest$Coupons: validOnStartAndEndDates(LocalDate)[2]"
+      ],
+      "P7 free shipping at $100": [
+        "PricingServiceTest$Shipping: freeAtExactlyHundred"
+      ],
+      "P8 tax includes shipping": [
+        "PricingServiceTest$TaxAndTotal: halfUpWithShipping",
+        "PricingServiceTest$TaxAndTotal: taxIncludesShipping(String, String)[1]",
+        "PricingServiceTest$TaxAndTotal: taxIncludesShipping(String, String)[2]",
+        "PricingServiceTest$TaxAndTotal: taxIncludesShipping(String, String)[3]",
+        "PricingServiceTest$TaxAndTotal: taxOnShippingOnly",
+        "PricingServiceTest$TaxAndTotal: totalWithShipping(String, String)[1]",
+        "PricingServiceTest$TaxAndTotal: totalWithShipping(String, String)[2]",
+        "PricingServiceTest$TaxAndTotal: totalWithShipping(String, String)[3]"
+      ]
+    },
+    "mutation_original": {
+      "total": 17,
+      "killed": 14,
+      "survivors": [
+        "line 24: changed conditional boundary [SURVIVED]",
+        "line 37: changed conditional boundary [SURVIVED]",
+        "line 40: changed conditional boundary [SURVIVED]"
+      ]
+    },
+    "mutation_corrected": {
+      "total": 17,
+      "killed": 16,
+      "survivors": [
+        "line 37: changed conditional boundary [SURVIVED]"
+      ]
+    }
+  }
+}
