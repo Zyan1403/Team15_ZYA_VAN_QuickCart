@@ -4,8 +4,8 @@
 
 | Member | Student number |
 |---|---|
-| Zyan [SURNAME] | [STUDENT NO.] |
-| Vansh [SURNAME] | [STUDENT NO.] |
+| Zyan Mulla | 220221289 |
+| Vansh Madan | 220150413 |
 
 ## 1. Testing strategy
 
@@ -63,4 +63,3 @@ Our spec-derived boundary, integration, mock and property tests give high confid
 - **Zyan:** build and tag setup; README; spec rules, code review and test strategy; pricing unit, boundary and parameterized tests; property-based tests; merging the test sets; mutation testing and the resulting suite improvement; rounding exploration; residual-risk assessment; Evidence Sheet draft.
 - **Vansh:** local setup; ordering integration tests; test doubles (mocked payment gateway, interaction-order checks); coverage analysis; AI experiment and evaluation; defect reports; Evidence Sheet review.
 
-[AI-use note, optional: e.g. "Besides the AI experiment, AI tools were used to help draft documentation; all content was checked by the team."]
