@@ -91,9 +91,9 @@ Failure output: `stock of A ==> expected: <5> but was: <3>`
 
 | What they show | Tests |
 |---|---|
-| Declined payment changes stock | `OrderServiceMockTest.Declined`: `stockUnchanged`, `neverReserves`; `OrderServiceInventoryTest.Payment.declinedKeepsStock` |
-| `reserve()` happens before `authorize()` | `OrderServiceMockTest.Approved.authorizeBeforeReserve`; `OrderServiceInventoryTest.Payment.reserveAfterPayment` |
-| A gateway exception also leaves stock reserved | `OrderServiceMockTest.GatewayThrows`: `stockUnchanged`, `neverReserves`; `OrderServiceInventoryTest.GatewayThrows`: `stockUnchanged`, `noPartialReservation` |
+| Declined payment changes stock | `OrderServiceMockTest.Declined`: `stockUnchanged`, `neverReserves` |
+| `reserve()` happens before `authorize()` | `OrderServiceMockTest.Approved.authorizeBeforeReserve` |
+| A gateway exception also leaves stock reserved | `OrderServiceMockTest.GatewayThrows`: `stockUnchanged`, `neverReserves` |
 
 The spec does not define the gateway-exception case. We include it because authorization did not succeed, so O4 does not allow a reservation.
 
