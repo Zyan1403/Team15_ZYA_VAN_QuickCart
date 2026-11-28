@@ -35,3 +35,37 @@ Line coverage of the mutated classes is 58/58 (100%), and no mutant was left unc
 - **87% is not a weakness in the boundary tests.** S1, S3 and S4 sit exactly on the three seeded boundary defects. Our tests at those boundaries exist and fail against the real code. Because they fail, they are tagged `defect`, and PIT does not run them. A mutant that *fixes* a defect can only be killed by a test that asserts the buggy behaviour, and we will not write such a test. These survivors are a cost of the green-suite policy, not missing tests.
 - **S2 cannot be killed**, because it is equivalent.
 - So none of the four survivors calls for a new test. Q22 covers the follow-up and the after score.
+
+# Survivor follow-up and after score (Q22)
+
+## Why we ran a stronger mutator set
+
+The default mutators left nothing to act on, so we reran PIT with all of its mutators (`-Dmutators=ALL`). That set also changes method calls, arguments and constants, not only conditions and return values. The same command with that flag reproduces it:
+
+```bash
+mvn clean test-compile org.pitest:pitest-maven:mutationCoverage -Dmutators=ALL -DoutputFormats=HTML,XML,CSV -DtimestampedReports=false
+```
+
+Reports: `baseline-all/` (before the new test) and `after-all/` (after). The default-mutator run after the change is in `after/`.
+
+## Triage of the extra survivors (ALL mutators, 17 survivors before the new test)
+
+| Location | Mutation | Verdict and response |
+|---|---|---|
+| `PricingService.quote`, line 27 | `merchandise.add(line)` replaced by `line`, so only the **last** cart line is priced | **Real weakness.** No passing test priced a cart with more than one line. The only one that does, `bulkIsPerLine`, is tagged `defect`. The ordering tests use multi-line carts but check stock, not prices. The property tests check that the quote's parts agree with each other (total = merchandise + shipping + tax), not that merchandise is correct, so this mutant passes them too. **Response:** added `PricingServiceTest.LineSubtotalAndBulk.multiLineCartSumsLines` (Pricing 1: three lines, 24.00 + 15.75 + 1.10 = 40.85). It kills the mutant. |
+| line 46 (`setScale` on merchandise: constant changed, or call removed) | The merchandise shown is no longer rounded to cents | **Not specified.** The spec defines rounding only for tax (Pricing 8). This is the sub-cent rounding ambiguity (strategy row 14), recorded as residual risk, not tested as a requirement. |
+| line 47 (`setScale` on shipping) | Shipping is not rounded | **Equivalent.** Shipping is always 8.99 or 0, which are already exact. |
+| line 56 (`toUpperCase` removed) | Lowercase provinces are rejected | **Not specified.** The spec lists ON, BC and AB but says nothing about letter case. The strategy treats case-insensitive matching as an assumption. |
+| `PricingService` lines 17-18, `OrderService` lines 13-15 (`requireNonNull` removed) | Null arguments are no longer rejected immediately | **Not specified.** The input constraints in the spec say nothing about null arguments (strategy, "Out of scope"). |
+| Default-set survivors (lines 24, 37, 40 and `OrderService` line 23) | As in the baseline | Unchanged: three are the spec fixes, one is equivalent. |
+
+## Result
+
+| Run | Before | After |
+|---|---|---|
+| Default mutators | 27 / 31 (87%) | 27 / 31 (87%) |
+| All mutators | 167 / 184 (90.8%) | 168 / 184 (91.3%) |
+
+All-mutator results per class, after the change: `PricingService` 116/128 (was 115), `OrderService` 29/33, `InMemoryInventory` 23/23. The default suite now has 89 tests, all passing.
+
+**Interpretation.** The score rose by one mutant, but that mutant showed a real gap: rule 1 (the cart total is the sum of its lines) had no passing test, even with 100% line coverage and the property tests. The other 16 survivors are equivalent, cover behaviour the spec does not define, or would make the code match the spec (only our `defect` tests can kill those). Killing them would mean either asserting behaviour the spec does not require or asserting the defects themselves, so we left them.
