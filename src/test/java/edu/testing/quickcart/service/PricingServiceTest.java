@@ -82,6 +82,18 @@ class PricingServiceTest {
             assertMoney(expected, standard(price, qty).merchandise());
         }
 
+        /**
+         * Added after mutation testing (Q22): a PIT mutant that keeps only the last line's subtotal
+         * survived, because no passing test priced a cart with more than one line.
+         */
+        @Test
+        @DisplayName("merchandise is the sum of all line subtotals (24.00 + 15.75 + 1.10 = 40.85)")
+        void multiLineCartSumsLines() {
+            OrderQuote q = quote(List.of(item("12.00", 2), item("5.25", 3), item("1.10", 1)),
+                    CustomerTier.STANDARD, null, "AB");
+            assertMoney("40.85", q.merchandise());
+        }
+
         @ParameterizedTest(name = "qty {0} -> ${1}")
         @CsvSource({
                 "9,  90.00",   // just below threshold: no bulk
