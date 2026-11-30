@@ -1,6 +1,6 @@
 # Coverage (JaCoCo): Results and Interpretation (Q20)
 
-> **Preliminary.** Measured at commit `6776e74`, before the property-based test (Q14) and the merge of the two test sets (Q19). Regenerate after Q19.
+Measured at commit `663a10f`, after the property-based tests (Q14), the merge of the two test sets (Q19) and the test added after mutation testing (Q22).
 
 ## How to reproduce
 
@@ -12,7 +12,7 @@ mvn clean test
 
 The report is written to `target/site/jacoco/`. The copy in `report/` (open `report/index.html`) is from the default run; the only edit is that the session ID, which contained a computer name, was replaced.
 
-## Results: default suite (93 tests, all pass)
+## Results: default suite (89 tests, all pass)
 
 | Class | Line coverage | Branch coverage |
 |---|---|---|
@@ -28,14 +28,14 @@ The report is written to `target/site/jacoco/`. The copy in `report/` (open `rep
 
 The specification's input constraints do not require non-blank strings, so these are low risk.
 
-## With the defect tests included (126 tests, 33 fail)
+## With the defect tests included (118 tests, 29 fail)
 
 Running every test (`-DexcludedGroups=`) gives **the same line and branch coverage**. The report is only produced if the build is also told to continue past the failures (`-Dmaven.test.failure.ignore=true`).
 
 | Run | Tests that fail | Branch coverage, `PricingService` / `OrderService` |
 |---|---|---|
-| Default | 0 of 93 | 100% / 100% |
-| Including defect tests | 33 of 126 | 100% / 100% |
+| Default | 0 of 89 | 100% / 100% |
+| Including defect tests | 29 of 118 | 100% / 100% |
 
 ## What this coverage does not show
 
@@ -53,4 +53,4 @@ Running every test (`-DexcludedGroups=`) gives **the same line and branch covera
 ## How we use the numbers
 
 - Coverage is a way to **find untested code**: it showed that the only unexercised branches are the three blank-string checks.
-- It is **not** our measure of test effectiveness. For that we use defect-revealing tests derived from the specification, and mutation testing (PIT, Q21 and Q22).
+- It is **not** our measure of test effectiveness. For that we use defect-revealing tests derived from the specification, and mutation testing (PIT, `../mutation/NOTES.md`).

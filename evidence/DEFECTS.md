@@ -1,6 +1,6 @@
 # Defect Reports
 
-Evidence gathered at commit `3b8c263` with Java 21. Expected values come from `PROJECT_SPECIFICATION.md`; rule IDs are those in the spec rules document. Production code is unchanged.
+Evidence gathered at commit `663a10f` with Java 21. Expected values come from `PROJECT_SPECIFICATION.md`; rule IDs are those in the spec rules document. Production code is unchanged.
 
 To run every defect-revealing test:
 
@@ -36,7 +36,7 @@ mvn test -DexcludedGroups= '-Dtest=PricingServiceTest$TaxAndTotal'
 
 Failure output: `expected 7.67 but was 6.50`
 
-8 tests fail because of this defect: `taxIncludesShipping` (3 provinces), `totalWithShipping` (3 provinces), `halfUpWithShipping` and `taxOnShippingOnly`. The last one shows the clearest case: when a coupon reduces merchandise to $0.00, tax should be $1.17 on the shipping, but is $0.00.
+9 tests fail because of this defect: in `PricingServiceTest.TaxAndTotal`, `taxIncludesShipping` (3 provinces), `totalWithShipping` (3 provinces), `halfUpWithShipping` and `taxOnShippingOnly`; and the property `PricingPropertiesTest.taxOnMerchandisePlusShipping`. `taxOnShippingOnly` shows the clearest case: when a coupon reduces merchandise to $0.00, tax should be $1.17 on the shipping, but is $0.00.
 
 ### Cause
 
@@ -87,7 +87,7 @@ Failure output: `stock of A ==> expected: <5> but was: <3>`
 
 **The returned status is correct**, so a test that only checks the result passes. The defect is visible only in the stock afterwards or in the calls made to the inventory.
 
-9 tests fail because of this defect:
+5 tests fail because of this defect:
 
 | What they show | Tests |
 |---|---|
@@ -126,10 +126,12 @@ Both fixes were applied to a **scratch copy** only. Running `PricingServiceTest.
 
 | Code | Tests run | Failures |
 |---|---|---|
-| Current | 38 | 17 (8 for defect 1, 9 for defect 2) |
-| With both fixes | 38 | 0 |
+| Current | 31 | 13 (8 for defect 1, 5 for defect 2) |
+| With both fixes | 31 | 0 |
 
-The default suite also still passed on the fixed copy (93 tests, 0 failures). This confirms that the failures are caused by these two defects and that the expected values are reachable.
+The default suite also still passed on the fixed copy (89 tests, 0 failures). This confirms that these failures are caused by the two defects and that the expected values are reachable.
+
+The tax property is not in the table. It still fails with both fixes, for a second reason: it calculates tax from the merchandise rounded to cents, while the code uses the unrounded amount. The specification does not say which is correct (see the sub-cent rounding exploration in `CODE_REVIEW_NOTES.md`).
 
 ## Other defects found
 
