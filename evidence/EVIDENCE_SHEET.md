@@ -13,7 +13,7 @@ A risk-based plan (`evidence/TESTING_STRATEGY.md`) assigns a technique to each s
 
 - **Pricing (unit):** boundary values at every threshold (quantity 9/10/11, $49.99/$50.00/$50.01, $99.99/$100.00/$100.01, coupon start and end dates), equivalence classes for provinces, decision tables for discount order, parameterized tests, and a HALF_UP .005 tax case.
 - **Ordering (integration):** real `OrderService` + `PricingService` + `InMemoryInventory`. Stock − 1 / = stock / + 1, multi-item carts, and the same product on two lines.
-- **Test doubles:** a Mockito `PaymentGateway` confirms that payment is never attempted when stock is short, that the exact quoted total is charged, and that `authorize` happens before `reserve` (`InOrder`). Decline and exception cases also check the stock afterwards.
+- **Test doubles:** a Mockito `PaymentGateway` confirms that payment is never attempted when stock is short and that the exact quoted total is charged. An `InOrder` check that `authorize` happens before `reserve` fails, because the code reserves stock first. Decline and exception cases also check the stock afterwards.
 - **Property-based (jqwik),** coverage (JaCoCo), mutation (PIT), and an AI experiment, as below.
 
 Tests that expose a defect fail against the current code, so they are tagged `defect` and run separately. The main suite stays green for PIT.
@@ -28,7 +28,7 @@ Tests that expose a defect fail against the current code, so they are tagged `de
 
 ## 3. Coverage (JaCoCo, `evidence/coverage/`)
 
-`PricingService` 36/36 lines, 26/26 branches; `OrderService` 15/15 lines, 8/8 branches. Whole project: 77/77 lines, 49/52 branches. The 3 missed branches are blank-name checks the spec does not require. **100% coverage does not mean the code is correct:** both services reach it and still contain defects. Boundaries, operation order and wrong formulas are invisible to coverage.
+`PricingService` 36/36 lines, 26/26 branches; `OrderService` 15/15 lines, 8/8 branches. Whole project: 77/77 lines, 49/52 branches. The 3 missed branches are blank-string checks (`Product` id and name, `Coupon` code) the spec does not require. **100% coverage does not mean the code is correct:** both services reach it and still contain defects. Boundaries, operation order and wrong formulas are invisible to coverage.
 
 ## 4. Mutation testing (PIT, `evidence/mutation/`)
 
@@ -41,14 +41,14 @@ The 4 default survivors were triaged. Three (`qty > 10`, `merch > 100`, `availab
 
 ## 5. Property tested (`PricingPropertiesTest`)
 
-**For any valid cart, customer tier, coupon and province, the tax must equal the province's rate applied to discounted merchandise plus shipping, rounded HALF_UP.** jqwik shrinks the failure to a $0.00 item in ON: expected $1.17, actual $0.00. Three other properties pass: merchandise ≥ 0, the shipping rule, and total = merchandise + shipping + tax.
+**For any valid cart, customer tier, coupon and province, the tax must equal the province's rate applied to discounted merchandise plus shipping, rounded HALF_UP.** jqwik shrinks the failure to a $0.00 item in ON: expected $1.17, actual $0.00. Of our five properties, two fail: this one, and "merchandise of exactly $100.00 ships free", which fails because the code still charges shipping at $100.00. The other three pass: merchandise ≥ 0, shipping is flat or free, and total = merchandise + shipping + tax.
 
 ## 6. Two significant defects (`evidence/DEFECTS.md`)
 
 1. **Tax is not charged on shipping** (Pricing 7, High). For a $50.00 item in ON, tax is $6.50 instead of $7.67: every order that pays shipping is undercharged. Test: `PricingServiceTest.TaxAndTotal.taxIncludesShipping`.
 2. **A declined payment still removes stock** (Ordering 4-5, Critical). `reserve()` runs before `authorize()`: with stock 5, a declined order for 2 leaves 3. The status returned is correct, so only the stock afterwards or the call order reveals it. Test: `OrderServiceMockTest.Declined.stockUnchanged`.
 
-In total, our tests confirm 7 spec violations, among them the bulk boundary, coupon dates, the $100.00 free-shipping threshold, exactly-available stock, and the same product on two lines.
+In total, our tests confirm 7 spec violations, among them the bulk boundary, coupon dates, the $100.00 free-shipping threshold, exactly-available stock, and the same product on two lines. The last one assumes stock is checked per product, which the spec does not say.
 
 ## 7. AI experiment (`evidence/ai/`)
 
@@ -60,6 +60,6 @@ Our spec-derived boundary, integration, mock and property tests give high confid
 
 ## 9. Contributions
 
-- **Zyan:** build and tag setup; README; spec rules, code review and test strategy; pricing unit, boundary and parameterized tests; property-based tests; merging the test sets; mutation testing and the resulting suite improvement; rounding exploration; residual-risk assessment; Evidence Sheet draft.
+- **Zyan:** build and tag setup; README; spec rules, code review and test strategy; pricing unit, boundary and parameterized tests; inventory unit tests; property-based tests; merging the test sets; mutation testing and the resulting suite improvement; rounding exploration; residual-risk assessment; Evidence Sheet draft.
 - **Vansh:** local setup; ordering integration tests; test doubles (mocked payment gateway, interaction-order checks); coverage analysis; AI experiment and evaluation; defect reports; Evidence Sheet review.
 
